@@ -51,3 +51,10 @@ docker run --rm --cpus=3 --name osrr_tuwmrr -e ROS_DOMAIN_ID=276 -v $PWD/out:/re
     resolver), `pp_pr` (simple PP + priority rescheduling), `nosr`, `full` (MRRP).
 - Env vars: `TRIALS`, `ROBOTS`, `VARIANTS`, `W200_ROBOTS`, `W200_TRIALS`, `W200_VARIANTS`,
   `TIME_LIMIT`, `SUITES`. Output: `/results/results.csv` + summary table + `[demo] RESULT: PASS|FAIL`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/tuw-robotics__tuw_multi_robot:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/tuw-robotics__tuw_multi_robot:demo osrr/tuw-robotics__tuw_multi_robot:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
