@@ -131,7 +131,8 @@ assigning them to series is approximate; robots 4/8/14/18/24):
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2019/repos/tuw-robotics__tuw_multi_robot
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/tuw-robotics__tuw_multi_robot.git
+cd tuw-robotics__tuw_multi_robot
 docker build --progress=plain -t osrr/tuw-robotics__tuw_multi_robot:demo .
 docker run --rm --cpus=3 --name osrr_tuwmrr -e ROS_DOMAIN_ID=276 -v $PWD/out:/results \
     osrr/tuw-robotics__tuw_multi_robot:demo          # ~30 min, prints [demo] RESULT: PASS|FAIL
