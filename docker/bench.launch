@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- Headless MRRP benchmark: map_server + voronoi graph generator + multi robot router + (driver: docker/benchmark.py, started separately) -->
+<launch>
+  <arg name="map_yaml"/>
+  <arg name="graph_yaml" default="$(find tuw_multi_robot_demo)/cfg/graph/default.yaml"/>
+  <arg name="planner_yaml" default="$(find tuw_multi_robot_demo)/cfg/multi_robot_planner/default/multi_robot.yaml"/>
+  <arg name="cache" default="/tmp/graph_cache/"/>
+
+  <node pkg="map_server" type="map_server" name="map_server" args="$(arg map_yaml)"/>
+
+  <node pkg="tuw_voronoi_graph" type="tuw_voronoi_graph_node" name="graph_generator" output="log">
+    <param name="graph_cache_path" value="$(arg cache)"/>
+    <param name="custom_graph_path" value=""/>
+    <param name="loop_rate" value="1.0"/>
+    <rosparam command="load" file="$(arg graph_yaml)"/>
+  </node>
+
+  <node pkg="tuw_multi_robot_router" type="tuw_multi_robot_router_node" name="multi_robot_router" output="screen">
+    <rosparam command="load" file="$(arg planner_yaml)"/>
+  </node>
+
+</launch>
